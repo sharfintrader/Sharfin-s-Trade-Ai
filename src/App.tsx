@@ -188,18 +188,20 @@ export default function App() {
               <div className={`relative bg-[#0a0a0a]/80 backdrop-blur-2xl border ${isDragging ? 'border-indigo-500' : 'border-white/10'} rounded-[2rem] p-2 overflow-hidden shadow-2xl transition-all duration-300`}>
                 
                 {!image ? (
-                  <div 
-                    className={`flex flex-col items-center justify-center py-20 px-6 border-2 border-dashed ${isDragging ? 'border-indigo-500 bg-indigo-500/5' : 'border-white/5 hover:border-white/20'} rounded-[1.5rem] cursor-pointer transition-all`}
+                  <motion.div 
+                    whileHover={{ scale: 1.01 }}
+                    whileTap={{ scale: 0.99 }}
+                    className={`flex flex-col items-center justify-center py-20 px-6 border-2 border-dashed ${isDragging ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/10 hover:border-indigo-500/50 hover:bg-white/[0.02]'} rounded-[1.5rem] cursor-pointer transition-all duration-500`}
                     onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
                     onDragLeave={() => setIsDragging(false)}
                     onDrop={handleDrop}
                     onClick={() => fileInputRef.current?.click()}
                   >
-                    <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <UploadCloud className="w-8 h-8 text-indigo-400" />
+                    <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-indigo-500/20 transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(99,102,241,0.3)]">
+                      <UploadCloud className="w-8 h-8 text-indigo-400 group-hover:text-indigo-300 transition-colors" />
                     </div>
-                    <p className="text-lg font-medium text-slate-200 mb-2 text-center">Drop your chart here</p>
-                    <p className="text-sm text-slate-500 text-center">or click to browse files</p>
+                    <p className="text-lg font-medium text-slate-200 mb-2 text-center group-hover:text-white transition-colors">Drop your chart here</p>
+                    <p className="text-sm text-slate-500 text-center group-hover:text-slate-400 transition-colors">or click to browse files</p>
                     <input 
                       type="file" 
                       ref={fileInputRef} 
@@ -207,17 +209,19 @@ export default function App() {
                       accept="image/*" 
                       className="hidden" 
                     />
-                  </div>
+                  </motion.div>
                 ) : (
                   <div className="relative rounded-[1.5rem] overflow-hidden group/img">
                     <img src={image} alt="Uploaded chart" className="w-full h-auto object-contain max-h-[400px]" referrerPolicy="no-referrer" />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
-                      <button 
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-sm">
+                      <motion.button 
+                        whileHover={{ scale: 1.1, rotate: 90 }}
+                        whileTap={{ scale: 0.9 }}
                         onClick={clearImage}
-                        className="p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors"
+                        className="p-4 bg-white/10 hover:bg-white/20 rounded-full text-white backdrop-blur-md shadow-2xl transition-colors"
                       >
                         <X className="w-6 h-6" />
-                      </button>
+                      </motion.button>
                     </div>
                   </div>
                 )}
@@ -228,21 +232,24 @@ export default function App() {
               <motion.button
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
+                whileHover={{ scale: 1.02, translateY: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={analyzeChart}
                 disabled={isAnalyzing}
-                className="w-full relative group overflow-hidden rounded-2xl p-[1px]"
+                className="w-full relative group rounded-2xl"
               >
-                <span className="absolute inset-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 rounded-2xl opacity-70 group-hover:opacity-100 transition-opacity duration-300 animate-pulse"></span>
-                <div className="relative bg-[#0a0a0a] px-8 py-4 rounded-2xl flex items-center justify-center space-x-2 transition-all duration-300 group-hover:bg-opacity-0">
+                <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 rounded-2xl blur opacity-40 group-hover:opacity-70 transition duration-500 group-hover:duration-200"></div>
+                <div className="relative flex items-center justify-center space-x-2 bg-gradient-to-r from-[#1a1a2e] to-[#16213e] border border-white/10 px-8 py-4 rounded-2xl transition-all duration-300 group-hover:border-white/20 overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out"></div>
                   {isAnalyzing ? (
                     <>
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      <span className="font-medium text-white">Analyzing Chart...</span>
+                      <div className="w-5 h-5 border-2 border-indigo-400/30 border-t-indigo-400 rounded-full animate-spin relative z-10" />
+                      <span className="font-medium text-white relative z-10 tracking-wide">Analyzing Chart...</span>
                     </>
                   ) : (
                     <>
-                      <Zap className="w-5 h-5 text-white" />
-                      <span className="font-medium text-white">Analyze Now</span>
+                      <Zap className="w-5 h-5 text-indigo-400 group-hover:text-indigo-300 transition-colors relative z-10" />
+                      <span className="font-medium text-white relative z-10 tracking-wide">Analyze Now</span>
                     </>
                   )}
                 </div>
